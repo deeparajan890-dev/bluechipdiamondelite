@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep all BlueChip landing copy and integration settings centralized in `src/content.ts` so campaign updates do not require layout edits.
