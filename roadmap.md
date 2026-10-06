@@ -3,3 +3,8 @@
 - [x] Add four creative milestone images and verify the section.
 - [x] Apply the first page-wide editorial direction and remove all decorative numbers.
 - [x] Verify the refreshed page and voucher flow.
+
+# Hero refinement
+- [x] Apply the selected Executive Gold & Midnight hero direction.
+- [x] Refine portrait scale, typography, and mobile composition.
+- [x] Verify hero CTA behavior and desktop/mobile presentation.
