@@ -41,7 +41,6 @@ function Header() {
 
 function Hero() {
   return <section id="top" className="hero dark-section">
-    <div className="diamond-grid" aria-hidden="true" />
     <div className="container hero-grid">
       <div className="hero-copy">
         <p className="eyebrow">BLUECHIP DIAMOND ELITE · APEX · FOR BLUECHIP ASCENDERS</p>
@@ -69,7 +68,7 @@ function VideoSection() {
 
 function EnginesSection() {
   return <section><div className="container"><SectionHeading eyebrow="The connected system" title="Ten problems keep capable professionals stuck. Each one has an engine." intro="You do not need another random course. These problems are connected. Diamond connects the engines so your career, opportunity, execution and environment start reinforcing each other." />
-    <div className="engine-grid">{engines.map(([problem, behaviour, engine], i) => <article className="engine-card" key={problem}><span className="card-number">{String(i + 1).padStart(2, "0")}</span><p>{problem}</p><ArrowDown size={18} /><strong>{behaviour}</strong><div>{engine}</div></article>)}</div>
+    <div className="engine-grid">{engines.map(([problem, behaviour, engine]) => <article className="engine-card" key={problem}><p>{problem}</p><ArrowDown size={18} /><strong>{behaviour}</strong><div>{engine}</div></article>)}</div>
   </div></section>;
 }
 
@@ -93,8 +92,8 @@ function StagesSection() {
 }
 
 function OutcomesSection() {
-  return <section><div className="container"><SectionHeading eyebrow="The environment" title="One connected environment. Six outcomes." />
-    <div className="outcome-grid">{outcomes.map(([name, text], i) => <article className="outcome-card" key={name}><span>{i + 1}</span><div><h3>{name}</h3><p>{text}</p></div></article>)}</div>
+  return <section className="dark-section outcomes-section"><div className="container"><SectionHeading eyebrow="The environment" title="One connected environment. Six outcomes." light />
+    <div className="outcome-grid">{outcomes.map(([name, text]) => <article className="outcome-card" key={name}><h3>{name}</h3><p>{text}</p><span className="outcome-rule" aria-hidden="true" /></article>)}</div>
   </div></section>;
 }
 
@@ -135,7 +134,7 @@ function VoucherForm() {
     if (settings.formWebhookUrl) await fetch(settings.formWebhookUrl, { method: "POST", mode: "no-cors", body: data });
     window.fbq?.("track", "Lead"); setSubmitted(true);
   };
-  if (submitted) return <div className="success-panel"><div className="success-icon"><Check /></div><p className="eyebrow">Application received</p><h3>Your voucher request is in.</h3>{(settings.showcaseDate || settings.showcaseTime) && <div className="event-date">{settings.showcaseDate}<span>{settings.showcaseTime}</span></div>}<div className="success-actions">{settings.zoomUrl && <a className="btn-primary" href={settings.zoomUrl}>Join the Zoom</a>}{settings.showcaseWhatsappGroupUrl && <a className="btn-ghost" href={settings.showcaseWhatsappGroupUrl}>Join the WhatsApp group</a>}</div><ol><li><b>1</b> Join the group.</li><li><b>2</b> Write down the one outcome you refuse to postpone for another year.</li><li><b>3</b> Keep 75 minutes distraction-free and bring your 12-month goal.</li></ol></div>;
+  if (submitted) return <div className="success-panel"><div className="success-icon"><Check /></div><p className="eyebrow">Application received</p><h3>Your voucher request is in.</h3>{(settings.showcaseDate || settings.showcaseTime) && <div className="event-date">{settings.showcaseDate}<span>{settings.showcaseTime}</span></div>}<div className="success-actions">{settings.zoomUrl && <a className="btn-primary" href={settings.zoomUrl}>Join the Zoom</a>}{settings.showcaseWhatsappGroupUrl && <a className="btn-ghost" href={settings.showcaseWhatsappGroupUrl}>Join the WhatsApp group</a>}</div><ol><li>Join the group.</li><li>Write down the one outcome you refuse to postpone for another year.</li><li>Keep 75 minutes distraction-free and bring your 12-month goal.</li></ol></div>;
   return <form className="voucher-form" onSubmit={submit}>
     <div className="form-row"><label>Full name<input name="full_name" required autoComplete="name" /></label><label>Email<input name="email" type="email" required autoComplete="email" /></label></div>
     <label>WhatsApp number<input name="whatsapp" type="tel" required autoComplete="tel" /></label>
