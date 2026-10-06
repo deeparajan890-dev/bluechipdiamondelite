@@ -5,6 +5,6 @@
 - [x] Verify the refreshed page and voucher flow.
 
 # Hero refinement
-- [ ] Apply the selected Executive Gold & Midnight hero direction.
-- [ ] Refine portrait scale, typography, and mobile composition.
-- [ ] Verify hero CTA behavior and desktop/mobile presentation.
+- [x] Apply the selected Executive Gold & Midnight hero direction.
+- [x] Refine portrait scale, typography, and mobile composition.
+- [x] Verify hero CTA behavior and desktop/mobile presentation.
