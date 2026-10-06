@@ -1,7 +1,7 @@
 import * as Accordion from "@radix-ui/react-accordion";
 import { ArrowDown, ArrowRight, Check, ChevronDown, Diamond, Play, Quote, Sparkles } from "lucide-react";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { brand, engines, faqs, outcomes, results, settings, stages } from "@/content";
+import { brand, engines, faqs, outcomes, results, settings, stages, stageImages } from "@/content";
 
 declare global {
   interface Window { fbq?: (...args: unknown[]) => void }
@@ -88,7 +88,7 @@ function FormulaSection() {
 
 function StagesSection() {
   return <section className="cream-section"><div className="container"><SectionHeading eyebrow="Your progress map" title="Which stage are you in? Your next system becomes obvious." />
-    <div className="stage-grid">{stages.map((stage, i) => <article className="stage-card" key={stage.name}><span>0{i + 1}</span><h3>{stage.name}</h3><p>{stage.description}</p><div><small>FINISH LINE</small>{stage.finish}</div><footer>{stage.engines}</footer></article>)}</div>
+    <div className="stage-grid">{stages.map(stage => <article className="stage-card" key={stage.name}><div className="stage-copy"><h3>{stage.name}</h3><p className="stage-description">{stage.description}</p><figure className="stage-image"><img src={stageImages[stage.name].src} alt={stageImages[stage.name].alt} width={1024} height={640} loading="lazy" /></figure><div className="stage-finish"><small>FINISH LINE</small><p>{stage.finish}</p></div></div><footer>{stage.engines}</footer></article>)}</div>
   </div></section>;
 }
 

@@ -1,5 +1,16 @@
 import logoAsset from "@/assets/bluechip-logo-trimmed.jpg.asset.json";
 import portraitAsset from "@/assets/deepa-portrait.png.asset.json";
+import launchImage from "@/assets/stage-launch.jpg";
+import earnImage from "@/assets/stage-earn.jpg";
+import scaleImage from "@/assets/stage-scale.jpg";
+import impactImage from "@/assets/stage-impact.jpg";
+
+export const stageImages = {
+  LAUNCH: { src: launchImage, alt: "Mapping a career roadmap with a notebook and compass" },
+  EARN: { src: earnImage, alt: "Professionals applying their skills to a new project" },
+  SCALE: { src: scaleImage, alt: "Professionals building relationships through conversation" },
+  IMPACT: { src: impactImage, alt: "An experienced leader mentoring the next generation" },
+};
 
 export const brand = {
   logoUrl: logoAsset.url,
