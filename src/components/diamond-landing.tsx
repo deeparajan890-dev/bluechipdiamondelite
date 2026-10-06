@@ -19,8 +19,8 @@ function Button({ children = ctaLabel, variant = "primary", onClick = goToVouche
 function SectionHeading({ eyebrow, title, intro, light = false }: { eyebrow?: string; title: string; intro?: string; light?: boolean }) {
   return <div className="section-heading">
     {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-    <h2 className={light ? "text-primary-foreground" : "text-foreground"}>{title}</h2>
-    {intro && <p className={light ? "text-primary-foreground/70" : "text-muted-foreground"}>{intro}</p>}
+    <h2 className={light ? "text-dark-foreground" : "text-foreground"}>{title}</h2>
+    {intro && <p className={light ? "text-dark-foreground/70" : "text-muted-foreground"}>{intro}</p>}
   </div>;
 }
 
