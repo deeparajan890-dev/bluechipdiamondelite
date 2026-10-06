@@ -1,7 +1,7 @@
 import * as Accordion from "@radix-ui/react-accordion";
 import { ArrowDown, ArrowRight, Check, ChevronDown, Diamond, Play, Quote, Sparkles } from "lucide-react";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { engines, faqs, outcomes, results, settings, stages } from "@/content";
+import { brand, engines, faqs, outcomes, results, settings, stages } from "@/content";
 
 declare global {
   interface Window { fbq?: (...args: unknown[]) => void }
@@ -25,6 +25,7 @@ function SectionHeading({ eyebrow, title, intro, light = false }: { eyebrow?: st
 }
 
 function PortraitSlot({ name, large = false }: { name: string; large?: boolean }) {
+  if (large) return <div className="guide-portrait"><img src={brand.portraitUrl} alt={brand.portraitAlt} width={1254} height={1254} loading="lazy" /></div>;
   return <div className={`img-slot portrait-slot ${large ? "portrait-large" : ""}`} aria-label={`Photo placeholder for ${name}`}>
     <div className="portrait-mark"><Diamond size={large ? 54 : 30} strokeWidth={1} /></div>
     <span>{name}</span>
@@ -33,7 +34,7 @@ function PortraitSlot({ name, large = false }: { name: string; large?: boolean }
 
 function Header() {
   return <header className="site-header"><div className="header-inner">
-    <a className="brand" href="#top"><Diamond size={22} /><span>BlueChip <strong>Diamond Elite</strong></span></a>
+    <a className="brand" href="#top"><img className="brand-logo" src={brand.logoUrl} alt={brand.logoAlt} width={72} height={72} /><span>BlueChip <strong>Diamond Elite</strong></span></a>
     <Button />
   </div></header>;
 }
@@ -53,7 +54,7 @@ function Hero() {
         <div className="hero-actions"><Button /><Button variant="ghost" onClick={() => document.querySelector("#video")?.scrollIntoView({ behavior: "smooth" })}><Play size={17} fill="currentColor" /> Watch the 3-minute video</Button></div>
         {settings.seatCount && <p className="seats">{settings.seatCount} Showcase seats available</p>}
       </div>
-      <div className="hero-portrait"><PortraitSlot name="Deepa Rajan" large /><div className="nameplate"><strong>Deepa Rajan</strong><span>India's Recruiter-Turned-AI Career Strategist</span></div></div>
+      <div className="hero-portrait"><div className="guide-portrait"><img src={brand.portraitUrl} alt={brand.portraitAlt} width={1254} height={1254} fetchPriority="high" /></div><div className="nameplate"><strong>Deepa Rajan</strong><span>India's Recruiter-Turned-AI Career Strategist</span></div></div>
     </div>
     <div className="trust-strip"><div className="container trust-grid"><span><b>20+</b> years in recruitment & L&amp;D</span><span><b>3,000+</b> professionals trained</span><span><b>1,000+</b> member community</span><span>Kelly OCG · Coca-Cola · Tata</span></div></div>
   </section>;
@@ -158,7 +159,7 @@ function FaqSection() {
 
 function Footer() {
   const links = [["Privacy Policy", settings.privacyUrl], ["Terms", settings.termsUrl], ["Refund Policy", settings.refundUrl]];
-  return <><section className="final-cta dark-section"><div className="container"><Diamond /><h2>Your experience is strong.<br />Make it impossible to overlook.</h2><Button /></div></section><footer><div className="container footer-main"><div className="brand"><Diamond /><span>BlueChip <strong>Circle</strong></span></div><nav>{links.filter(([, url]) => url).map(([name, url]) => <a href={url} key={name}>{name}</a>)}{settings.contactEmail && <a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a>}</nav></div><div className="container footer-legal">Results shown are individual outcomes from BlueChip Circle members. They are not typical and are not a guarantee. Outcomes depend on your effort, profile, experience and market conditions. BlueChip Diamond Elite is career coaching, tools and community. It is not a placement or recruitment service. This site is not part of Facebook or Meta Platforms, Inc. and is not endorsed by Facebook or Meta in any way. © BlueChip Circle.</div></footer></>;
+  return <><section className="final-cta dark-section"><div className="container"><Diamond /><h2>Your experience is strong.<br />Make it impossible to overlook.</h2><Button /></div></section><footer><div className="container footer-main"><div className="brand"><img className="brand-logo" src={brand.logoUrl} alt={brand.logoAlt} width={72} height={72} /><span>BlueChip <strong>Circle</strong></span></div><nav>{links.filter(([, url]) => url).map(([name, url]) => <a href={url} key={name}>{name}</a>)}{settings.contactEmail && <a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a>}</nav></div><div className="container footer-legal">Results shown are individual outcomes from BlueChip Circle members. They are not typical and are not a guarantee. Outcomes depend on your effort, profile, experience and market conditions. BlueChip Diamond Elite is career coaching, tools and community. It is not a placement or recruitment service. This site is not part of Facebook or Meta Platforms, Inc. and is not endorsed by Facebook or Meta in any way. © BlueChip Circle.</div></footer></>;
 }
 
 export function DiamondLanding() {

@@ -166,6 +166,14 @@ section { padding: 6.5rem 1.25rem; }
 .header-inner { width: min(100% - 2rem, 70rem); height: 4.5rem; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .brand { display: flex; align-items: center; gap: .65rem; color: var(--dark-foreground); text-decoration: none; font-size: .95rem; }
 .brand svg { color: var(--primary); }
+.brand-logo { width: 3.5rem; height: 3.5rem; object-fit: contain; background: var(--background); border-radius: 3px; padding: .2rem; flex-shrink: 0; }
+.brand > span { display: grid; line-height: 1.35; }
+.guide-portrait { position: relative; aspect-ratio: 1; width: 100%; overflow: hidden; background: var(--muted); }
+.guide-portrait img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.hero-portrait .guide-portrait { background: transparent; overflow: visible; }
+.hero-portrait { padding-bottom: 4rem; }
+.hero-portrait .nameplate { right: 0; bottom: 0; width: 100%; }
+.deepa-grid .guide-portrait { border-bottom: 3px solid var(--primary); }
 .brand strong { font-family: var(--font-display); font-size: 1.1rem; }
 .btn-primary, .btn-ghost { min-height: 3rem; border-radius: var(--radius); padding: .8rem 1.2rem; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border: 1px solid transparent; cursor: pointer; font-weight: 700; line-height: 1.2; text-decoration: none; transition: transform .2s, background .2s; }
 .btn-primary { color: var(--primary-foreground); background: var(--primary); box-shadow: 0 8px 26px oklch(0.1 0.02 250 / .28); }

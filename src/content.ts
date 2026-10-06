@@ -1,3 +1,13 @@
+import logoAsset from "@/assets/bluechip-logo-trimmed.jpg.asset.json";
+import portraitAsset from "@/assets/deepa-portrait.png.asset.json";
+
+export const brand = {
+  logoUrl: logoAsset.url,
+  logoAlt: "BlueChipCareer",
+  portraitUrl: portraitAsset.url,
+  portraitAlt: "Deepa Rajan seated at her desk",
+};
+
 export const settings = {
   videoUrl: "",
   formWebhookUrl: "",
