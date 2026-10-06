@@ -44,7 +44,7 @@ function Hero() {
     <div className="container hero-grid">
       <div className="hero-copy">
         <p className="eyebrow">BLUECHIP DIAMOND ELITE · APEX · FOR BLUECHIP ASCENDERS</p>
-        <h1>How to Become <span>Irreplaceable</span> in the Evolving Market</h1>
+        <h1><span className="hero-title-lead">How to Become</span><em>Irreplaceable</em><span className="hero-title-tail">in the Evolving Market</span></h1>
         <p className="hero-sub">Ascenders build the path. Apex helps you move through it faster, with a system and a tribe around you.</p>
         <div className="formula" aria-label="Human Intelligence plus Artificial Intelligence equals Irreplaceable">
           <span>Human<br /><b>Intelligence</b></span><i>+</i><span>Artificial<br /><b>Intelligence</b></span><i>=</i><strong>IRREPLACEABLE</strong>
@@ -53,7 +53,7 @@ function Hero() {
         <div className="hero-actions"><Button /><Button variant="ghost" onClick={() => document.querySelector("#video")?.scrollIntoView({ behavior: "smooth" })}><Play size={17} fill="currentColor" /> Watch the 3-minute video</Button></div>
         {settings.seatCount && <p className="seats">{settings.seatCount} Showcase seats available</p>}
       </div>
-      <div className="hero-portrait"><div className="guide-portrait"><img src={brand.portraitUrl} alt={brand.portraitAlt} width={1254} height={1254} fetchPriority="high" /></div><div className="nameplate"><strong>Deepa Rajan</strong><span>India's Recruiter-Turned-AI Career Strategist</span></div></div>
+      <div className="hero-portrait"><div className="hero-portrait-frame"><div className="guide-portrait"><img src={brand.portraitUrl} alt={brand.portraitAlt} width={1254} height={1254} fetchPriority="high" /></div></div><div className="nameplate"><strong>Deepa Rajan</strong><span>India's Recruiter-Turned-AI Career Strategist</span></div></div>
     </div>
     <div className="trust-strip"><div className="container trust-grid"><span><b>20+</b> years in recruitment & L&amp;D</span><span><b>3,000+</b> professionals trained</span><span><b>1,000+</b> member community</span><span>Kelly OCG · Coca-Cola · Tata</span></div></div>
   </section>;
