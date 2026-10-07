@@ -10,5 +10,5 @@
 - [x] Verify hero CTA behavior and desktop/mobile presentation.
 
 # CareerOS Command Center
-- [ ] Replace the placeholder with a clear, action-oriented career-move section.
-- [ ] Verify move selection, voucher action, and section presentation.
+- [x] Replace the placeholder with a clear, action-oriented career-move section.
+- [x] Verify move selection, voucher action, and section presentation.

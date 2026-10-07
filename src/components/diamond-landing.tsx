@@ -102,6 +102,7 @@ function CareerOsSection() {
   const move = careerOs.moves[selected] ?? careerOs.moves[0];
   const moveIcons = [Compass, TrendingUp, Users, Focus];
   const pillarIcons = [Target, RouteIcon, Flag];
+  if (!move) return null;
   return <section id="career-os" className="command-section" aria-labelledby="command-title"><div className="container">
     <div className="command-intro"><div><p className="eyebrow">{careerOs.eyebrow}</p><h2 id="command-title">{careerOs.title}</h2></div><div><p className="command-lead">{careerOs.intro}</p><p className="command-description">{careerOs.description}</p></div></div>
     <div className="command-pillars">{careerOs.pillars.map((pillar, index) => { const Icon = pillarIcons[index] ?? Target; return <div key={pillar.title}><Icon size={23} strokeWidth={1.5} /><h3>{pillar.title}</h3><p>{pillar.text}</p></div>; })}</div>
