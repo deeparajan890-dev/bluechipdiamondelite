@@ -65,6 +65,32 @@ export const outcomes = [
   ["Wealth + Life + Recognition", "Wealth Engine, Life OS, certification, awards, service and contribution."],
 ] as const;
 
+export const careerOs = {
+  eyebrow: "THE CAREER OPERATING SYSTEM",
+  title: "Command Center — Bluechip CareerOS™",
+  intro: "One place to decide your next career move. One system to turn it into action.",
+  description: "Bring your goals, skills, visibility, opportunities and weekly execution together. Your coach and community help you choose the direction. CareerOS keeps the next move clear.",
+  workspaceLabel: "YOUR NEXT CAREER MOVE",
+  workspaceTitle: "From ambition to a clear action plan.",
+  planLabel: "YOUR ACTION PATH",
+  outcomeLabel: "WHAT YOU WORK TOWARDS",
+  supportLabel: "CONNECTED SUPPORT",
+  closingTitle: "A clear direction. A practical next step. A system around you.",
+  closingText: "Inside Diamond, your Launchpad gives you your first actions on Day 1. Explore the Command Center at the Showcase.",
+  cta: "Claim Your Diamond Voucher →",
+  pillars: [
+    { title: "Choose your direction", text: "Connect your next move to your 1-year and 3-year goals." },
+    { title: "Put it into motion", text: "Turn priorities into projects, habits and weekly actions." },
+    { title: "Review and recalibrate", text: "Use checkups, progress and coach input to refine your next step." },
+  ],
+  moves: [
+    { label: "Career direction", title: "Make your next move intentional.", description: "Find the career path that fits your experience, ambitions and next chapter.", actions: ["Take stock of your strengths and current career stage.", "Define your 12-month goal and longer-term direction.", "Choose the next career move and map your first actions."], outcome: "A chosen direction and a practical career roadmap.", support: "Career Growth Engine · Checkup · Council" },
+    { label: "Skills & opportunity", title: "Turn your expertise into opportunity.", description: "Connect what you already know with new-era skills and AI leverage.", actions: ["Identify the skills that support your chosen opportunity.", "Apply AI to a relevant task or practical project.", "Build a clear pathway to demonstrate and use your expertise."], outcome: "A skill-building plan linked to a career or income opportunity.", support: "Skill Leverage · AI Leverage · Income Opportunity" },
+    { label: "Visibility & network", title: "Make your expertise easier to discover.", description: "Build authority and relationships around the work you want to be known for.", actions: ["Clarify your positioning and the expertise you want to share.", "Plan consistent thought leadership and visibility actions.", "Build strategic relationships through the community and Connect."], outcome: "Clear positioning, consistent visibility and purposeful connections.", support: "Authority Engine · Opportunity Network · Connect" },
+    { label: "Weekly execution", title: "Keep your priorities moving.", description: "Bring goals, actions, habits and checkups into one implementation rhythm.", actions: ["Choose the priority that moves your goal forward this week.", "Translate it into focused actions and repeatable habits.", "Review progress at your checkup and adjust the next steps."], outcome: "A weekly action rhythm supported by tracking and accountability.", support: "Control Center · Projects · Habits · Checkups" },
+  ],
+};
+
 export const results = [
   { name: "Harshvardhan Patel", result: "225% hike in 32 days", quote: "" },
   { name: "Abhinay Shanmukh", result: "103% hike in 45 days", quote: "Oracle to JP Morgan" },

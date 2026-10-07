@@ -11,3 +11,4 @@
 
 - Keep all BlueChip landing copy and integration settings centralized in `src/content.ts` so campaign updates do not require layout edits.
 - Keep uploaded brand and guide image URLs in the centralized content module and serve images through asset pointers; derive the local favicon from the supplied brand artwork for consistent branding.
+- Keep CareerOS move descriptions and action plans in the centralized content module; its section is an interactive showcase, not a connected member workspace, so it must not invent personal progress or saved actions.

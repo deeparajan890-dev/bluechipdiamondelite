@@ -1,7 +1,7 @@
 import * as Accordion from "@radix-ui/react-accordion";
-import { ArrowDown, ArrowRight, Check, ChevronDown, Diamond, Play, Quote, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, ChevronDown, Compass, Diamond, Flag, Focus, Play, Quote, Route as RouteIcon, Sparkles, Target, TrendingUp, Users } from "lucide-react";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { brand, engines, faqs, outcomes, results, settings, stages, stageImages } from "@/content";
+import { brand, careerOs, engines, faqs, outcomes, results, settings, stages, stageImages } from "@/content";
 
 declare global {
   interface Window { fbq?: (...args: unknown[]) => void }
@@ -12,8 +12,8 @@ const ctaLabel = "Claim Your Diamond Voucher →";
 function track(event: string) { window.fbq?.("trackCustom", event); }
 function goToVoucher() { track("VoucherCTAClick"); document.querySelector("#voucher")?.scrollIntoView({ behavior: "smooth" }); }
 
-function Button({ children = ctaLabel, variant = "primary", onClick = goToVoucher, type = "button" }: { children?: ReactNode; variant?: "primary" | "ghost"; onClick?: () => void; type?: "button" | "submit" }) {
-  return <button type={type} onClick={onClick} className={variant === "primary" ? "btn-primary" : "btn-ghost"}>{children}</button>;
+function Button({ children = ctaLabel, variant = "primary", onClick = goToVoucher, type = "button", pressed }: { children?: ReactNode; variant?: "primary" | "ghost" | "command"; onClick?: () => void; type?: "button" | "submit"; pressed?: boolean }) {
+  return <button type={type} onClick={onClick} aria-pressed={pressed} className={variant === "command" ? "command-move" : variant === "primary" ? "btn-primary" : "btn-ghost"}>{children}</button>;
 }
 
 function SectionHeading({ eyebrow, title, intro, light = false }: { eyebrow?: string; title: string; intro?: string; light?: boolean }) {
@@ -98,8 +98,20 @@ function OutcomesSection() {
 }
 
 function CareerOsSection() {
-  return <section className="dark-section"><div className="container career-grid"><div><SectionHeading eyebrow="CareerOS + Control Center" title="Your career, in one place." intro="The Control Center holds your goals, data, actions, points, checkups and progress. Your coach and community help you decide. CareerOS helps you do it faster. Inside Diamond you start with a Launchpad that gives you your first actions on Day 1." light /><div className="chip-row">{["Goals", "Data", "Actions", "Points", "Checkup", "Progress"].map(x => <span key={x}>{x}</span>)}</div></div>
-    <div className="img-slot dashboard-slot"><div className="dashboard-top"><Diamond /><b>CAREER<span>OS</span></b></div><div className="dashboard-body"><i /><i /><i /><i /></div><small>Control Center preview</small></div>
+  const [selected, setSelected] = useState(0);
+  const move = careerOs.moves[selected] ?? careerOs.moves[0];
+  const moveIcons = [Compass, TrendingUp, Users, Focus];
+  const pillarIcons = [Target, RouteIcon, Flag];
+  if (!move) return null;
+  return <section id="career-os" className="command-section" aria-labelledby="command-title"><div className="container">
+    <div className="command-intro"><div><p className="eyebrow">{careerOs.eyebrow}</p><h2 id="command-title">{careerOs.title}</h2></div><div><p className="command-lead">{careerOs.intro}</p><p className="command-description">{careerOs.description}</p></div></div>
+    <div className="command-pillars">{careerOs.pillars.map((pillar, index) => { const Icon = pillarIcons[index] ?? Target; return <div key={pillar.title}><Icon size={23} strokeWidth={1.5} /><h3>{pillar.title}</h3><p>{pillar.text}</p></div>; })}</div>
+    <div className="command-workspace"><div className="command-workspace-heading"><Diamond size={26} strokeWidth={1.3} /><div><p className="eyebrow">{careerOs.workspaceLabel}</p><h3>{careerOs.workspaceTitle}</h3></div></div>
+      <div className="command-layout"><nav className="command-moves" aria-label={careerOs.workspaceLabel}>{careerOs.moves.map((item, index) => { const Icon = moveIcons[index] ?? Compass; return <Button key={item.label} variant="command" pressed={selected === index} onClick={() => setSelected(index)}><Icon size={20} strokeWidth={1.5} /><span>{item.label}</span><ArrowRight size={17} /></Button>; })}</nav>
+        <div className="command-plan" aria-live="polite" aria-atomic="true"><h3>{move.title}</h3><p className="command-plan-description">{move.description}</p><p className="command-small-label">{careerOs.planLabel}</p><ul>{move.actions.map(action => <li key={action}><Check size={18} /><span>{action}</span></li>)}</ul><div className="command-outcome"><p className="command-small-label">{careerOs.outcomeLabel}</p><p>{move.outcome}</p></div><div className="command-support"><p className="command-small-label">{careerOs.supportLabel}</p><p>{move.support}</p></div></div>
+      </div>
+    </div>
+    <div className="command-closing"><div><h3>{careerOs.closingTitle}</h3><p>{careerOs.closingText}</p></div><Button>{careerOs.cta}</Button></div>
   </div></section>;
 }
 
