@@ -12,3 +12,8 @@
 # CareerOS Command Center
 - [x] Replace the placeholder with a clear, action-oriented career-move section.
 - [x] Verify move selection, voucher action, and section presentation.
+
+# Two-step voucher form
+- [ ] Save contact requests and qualification answers privately in Cloud.
+- [ ] Build contact-first and qualification-second form states.
+- [ ] Test both steps, validation and saved records; check owner email availability.
