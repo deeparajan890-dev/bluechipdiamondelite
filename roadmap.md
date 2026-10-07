@@ -8,3 +8,7 @@
 - [x] Apply the selected Executive Gold & Midnight hero direction.
 - [x] Refine portrait scale, typography, and mobile composition.
 - [x] Verify hero CTA behavior and desktop/mobile presentation.
+
+# CareerOS Command Center
+- [ ] Replace the placeholder with a clear, action-oriented career-move section.
+- [ ] Verify move selection, voucher action, and section presentation.
